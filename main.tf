@@ -165,7 +165,6 @@ resource "aws_iam_instance_profile" "web" {
 }
 
 # ---------- ComputeAWS ----------
-
 resource "aws_instance" "web" {
   ami                         = var.ami_id
   instance_type               = var.instance_type
