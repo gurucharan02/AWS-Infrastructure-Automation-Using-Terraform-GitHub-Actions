@@ -5,7 +5,7 @@ variable "region" {
 
 variable "project_name" {
   type    = string
-  default = "Github-Actions-and-Terraform-Automation"
+  default = "git-action-pro"
 }
 
 variable "environment" {
@@ -35,7 +35,7 @@ variable "allowed_ssh_cidr" {
 
 variable "instance_type" {
   type    = string
-  default = "t8i.small"
+  default = "t3.small"
 }
 
 variable "ami_id" {
