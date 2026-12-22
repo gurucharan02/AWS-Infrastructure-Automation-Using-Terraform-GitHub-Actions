@@ -164,7 +164,7 @@ resource "aws_iam_instance_profile" "web" {
   role = aws_iam_role.web.name
 }
 
-# ---------- Compute ----------
+# ---------- ComputeAWS ----------
 
 resource "aws_instance" "web" {
   ami                         = var.ami_id
