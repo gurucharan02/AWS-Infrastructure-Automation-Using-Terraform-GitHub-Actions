@@ -1,0 +1,21 @@
+# Terraform state (contains sensitive values, must not go to GitHub)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform local working directory
+.terraform/
+.terraform.lock.hcl
+
+# Plan files
+*.tfplan
+tfplan
+
+# Variable files that may hold secrets
+*.auto.tfvars
+secrets.tfvars
+
+# Local crash logs
+crash.log
+crash.*.log
+EOF
