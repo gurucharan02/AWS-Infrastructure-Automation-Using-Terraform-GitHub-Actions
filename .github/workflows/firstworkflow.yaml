@@ -55,7 +55,8 @@ jobs:
     name: Apply (manual approval)
     needs: plan
     runs-on: ubuntu-latest
-    environment: production
+    environment:
+      name: production
     steps:
       - name: Checkout
         uses: actions/checkout@v4
