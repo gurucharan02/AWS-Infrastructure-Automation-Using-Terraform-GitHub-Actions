@@ -14,6 +14,7 @@ jobs:
   bootstrap:
     runs-on: ubuntu-latest
     steps:
+      # TEMPORARY: prints the token claims for troubleshooting. Remove after fixing.
       - name: Show OIDC claims (temporary debug)
         run: |
           RESPONSE=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
@@ -26,6 +27,7 @@ jobs:
           print('sub:', c.get('sub'))
           print('aud:', c.get('aud'))
           " "$TOKEN"
+
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
