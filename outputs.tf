@@ -1,17 +1,17 @@
 output "vpc_id" {
-  value = aws_vpc.main.id
+  value = module.networking.vpc_id
 }
 
 output "ec2_instance_id" {
-  value = aws_instance.web.id
+  value = module.compute.instance_id
 }
 
 output "elastic_ip" {
-  value = aws_eip.web.public_ip
+  value = module.compute.elastic_ip
 }
 
 output "application_url" {
-  value = "http://${aws_eip.web.public_ip}"
+  value = "http://${module.compute.elastic_ip}"
 }
 
 output "s3_bucket_name" {
