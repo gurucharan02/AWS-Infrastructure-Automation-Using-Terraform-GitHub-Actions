@@ -14,12 +14,22 @@ jobs:
   bootstrap:
     runs-on: ubuntu-latest
     steps:
+      - name: Copy state from old bucket (one-time)
+        run: |
+          SRC_BUCKET="tf-s3-state-277396470764"
+          DST_BUCKET="tf-state-project03-277396470764"
+          SRC_KEY=$(aws s3api list-objects-v2 --bucket "$SRC_BUCKET" \
+            --query "Contents[?ends_with(Key, 'terraform.tfstate')].Key | [0]" --output text)
+          echo "Found source state: $SRC_KEY"
+          aws s3 cp "s3://$SRC_BUCKET/$SRC_KEY" "s3://$DST_BUCKET/project03/terraform.tfstate"
+          aws s3 ls "s3://$DST_BUCKET/project03/"
+          
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-
+          
       - name: Create state bucket and lock table
         env:
           REGION: us-west-2
