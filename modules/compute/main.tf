@@ -16,15 +16,21 @@ resource "aws_iam_role" "web" {
 
 data "aws_iam_policy_document" "web_s3" {
   statement {
-    sid       = "ListAppBucket"
+    sid       = "ListAppPrefixOnly"
     actions   = ["s3:ListBucket"]
     resources = [var.s3_bucket_arn]
+
+    condition {
+      test     = "StringLike"
+      variable = "s3:prefix"
+      values   = ["app/*"]
+    }
   }
 
   statement {
-    sid       = "ReadWriteAppObjects"
-    actions   = ["s3:GetObject", "s3:PutObject"]
-    resources = ["${var.s3_bucket_arn}/*"]
+    sid       = "ReadAppObjectsOnly"
+    actions   = ["s3:GetObject"]
+    resources = ["${var.s3_bucket_arn}/app/*"]
   }
 }
 

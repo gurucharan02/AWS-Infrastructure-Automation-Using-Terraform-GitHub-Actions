@@ -1,0 +1,36 @@
+[33m╷[0m[0m
+[33m│[0m [0m[1m[33mWarning: [0m[0m[1mDeprecated Parameter[0m
+[33m│[0m [0m
+[33m│[0m [0m[0mThe parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+[33m│[0m [0minstead.
+[33m╵[0m[0m
+Acquiring state lock. This may take a few moments...
+[0m[1mmodule.networking.aws_vpc.main: Refreshing state... [id=vpc-050d38b217d854148][0m
+[0m[1mdata.aws_caller_identity.current: Reading...[0m[0m
+[0m[1mdata.aws_caller_identity.current: Read complete after 0s [id=277396470764][0m
+[0m[1maws_s3_bucket.app_data: Refreshing state... [id=git-action-pro-dev-app-data-277396470764][0m
+[0m[1mmodule.networking.aws_internet_gateway.igw: Refreshing state... [id=igw-083ab6b05e6fced2c][0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Refreshing state... [id=subnet-0199a85b179baba6e][0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Refreshing state... [id=subnet-0158c371f8801fe07][0m
+[0m[1mmodule.networking.aws_security_group.web: Refreshing state... [id=sg-0a326535c6fb01f60][0m
+[0m[1mmodule.networking.aws_route_table.public: Refreshing state... [id=rtb-02ac89b391ee332ff][0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0c42e013a55db6626][0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-050d7b0dce2ce723f][0m
+[0m[1maws_s3_bucket_public_access_block.app_data: Refreshing state... [id=git-action-pro-dev-app-data-277396470764][0m
+[0m[1maws_s3_bucket_versioning.app_data: Refreshing state... [id=git-action-pro-dev-app-data-277396470764][0m
+[0m[1maws_s3_bucket_server_side_encryption_configuration.app_data: Refreshing state... [id=git-action-pro-dev-app-data-277396470764][0m
+[0m[1mmodule.compute.data.aws_iam_policy_document.ec2_assume: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_iam_policy_document.web_s3: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427][0m
+[0m[1mmodule.compute.data.aws_iam_policy_document.web_s3: Read complete after 0s [id=1309629206][0m
+[0m[1mmodule.compute.aws_iam_role.web: Refreshing state... [id=git-action-pro-dev-web-role][0m
+[0m[1mmodule.compute.aws_iam_role_policy.web_s3: Refreshing state... [id=git-action-pro-dev-web-role:git-action-pro-dev-web-s3-access][0m
+[0m[1mmodule.compute.aws_iam_instance_profile.web: Refreshing state... [id=git-action-pro-dev-web-profile][0m
+[0m[1mmodule.compute.aws_instance.web: Refreshing state... [id=i-0f37ea377ca5dd1bc][0m
+[0m[1mmodule.compute.aws_eip.web: Refreshing state... [id=eipalloc-01f910b9e4850220a][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

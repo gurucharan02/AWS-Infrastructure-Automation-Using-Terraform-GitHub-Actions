@@ -1,0 +1,20 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "s3:ListBucket",
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::git-action-pro-dev-app-data-277396470764",
+            "Sid": "ListAppBucket"
+        },
+        {
+            "Action": [
+                "s3:PutObject",
+                "s3:GetObject"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::git-action-pro-dev-app-data-277396470764/*",
+            "Sid": "ReadWriteAppObjects"
+        }
+    ]
+}
