@@ -79,7 +79,7 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-# ---------- Security ----------
+# ---------- Security and SG ----------
 
 resource "aws_security_group" "web" {
   name        = "${local.name_prefix}-web-sg"
